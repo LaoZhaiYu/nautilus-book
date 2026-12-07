@@ -29,9 +29,9 @@
    - 南极磷虾：`File:Antarctic krill (Euphausia superba).jpg` — Uwe Kils (CC BY-SA 3.0)
    - 南极帝企鹅：`File:Emperor Penguin Manchot empereur.jpg` — Samuel Blanc (CC BY-SA 3.0)
    - 大王乌贼吸盘微距：`File:Architeuthis dux holotype (sucker).png` — Natural History Museum of Denmark (CC BY 4.0)
-   - 北极独角鲸群：`File:Monodon monoceros pod.jpg` — Public Domain
+   - 北极独角鲸（冰海群游 / 破水全身 / 螺旋长牙）：`File:Monodon monoceros pod.jpg` & `File:Pod Monodon monoceros.jpg` (Public Domain) / `File:Narwhal ivory tusk 4 (27438649490).jpg` (CC BY 2.0)
    - 夜海生物发光潮：`File:Mareel - Bioluminescence in Norra Grundsund harbor 1.jpg` — CC0
-   - 水下活体鱿鱼：`File:Sepioteuthis sepioidea (Caribbean Reef Squid).jpg` — CC BY-SA 3.0
+   - 深海大王乌贼（全身尺度 / 完整形态）：`File:Giant squid Ranheim.jpg` (CC BY 2.0) / `File:Architeuthis dux NHMD-141565.png` (CC BY 4.0)
    - 热带灰礁鲨：`File:20 Shark in Valencia Oceanarium - Grey Reef Shark.jpg` — CC BY 3.0
    - 南极半岛冰山：`File:114 once an iceberg now a Growler and a scupture V-P.jpg` — CC BY-SA 4.0
    - 挪威罗弗敦群岛：`File:Sakrisøy village and mountains Lofoten Norway.jpg` — CC BY-SA 4.0
