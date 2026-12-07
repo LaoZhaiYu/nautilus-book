@@ -583,7 +583,7 @@ dialog[open]:where(:not([data-closing]))::backdrop { background-color: rgba(2, 8
   <div class="intro-box">
     <div class="intro-book">
       <div class="intro-page">
-        <div class="sans" style="font-size:0.7rem;letter-spacing:0.14em;color:#8c5f20;font-weight:700;">1866 · 一位博物学家的海底记录</div>
+        <div class="sans" style="font-size:0.7rem;letter-spacing:0.14em;color:#8c5f20;font-weight:700;">1866 年 · 一位博物学家的海底记录</div>
         <h2 id="introTitle">海底两万里</h2>
         <p class="sans">循着阿龙纳斯教授的完整航行手记，<br>亲手拨动纸艺机关、翻阅节点科普、收集十种深海标本。</p>
       </div>
@@ -1054,7 +1054,7 @@ const SCENES = [
     ],
     archBody: '原著第一部从 1866 年的海上异常写起，先有多地目击，后来才有船体受损的消息。教授加入追寻时，对黑影的解释仍是猜测。',
     quote: '“它们互相矛盾，却有一个共同点——没有一个目击者能说清那是什么。”',
-    expands: [{ type: 'myth', kicker: '节点① · 历史背景科普', title: '早些年的海怪传闻与真实原型', desc: '独角鲸、夜海发光潮与大王乌贼：19 世纪水手为什么会相信海怪？' }],
+    expands: [{ type: 'myth', kicker: '节点① · 原著考据与真实原型', title: '1866 年海怪传闻：早些年的真实原型', desc: '独角鲸、夜海发光潮与大王乌贼：原著里大家为什么猜它是海怪？' }],
     sightings: [{ key: 'bio_02', note: '内德提到的“夜海磷光”，在真实海洋里常来自成群上浮的发光灯笼鱼。' }]
   },
   {
@@ -1672,16 +1672,16 @@ function openNodeExpand(type) {
   const kicker = $('expandDialogKicker'), title = $('expandDialogTitle');
 
   if (type === 'myth') {
-    kicker.textContent = '节点① · 第 2–3 页剧情扩展';
-    title.textContent = '1866 海怪传闻：早些年的真实海洋原型';
-    body.innerHTML = `<p style="margin:0 0 14px;font-size:0.84rem;line-height:1.68;color:var(--ink-dim);">在潜艇尚未普及的 19 世纪，水手们在黑暗远洋里撞见难以解释的奇景，往往会被口耳相传成“海怪”。书里阿龙纳斯和内德争论的，正是当年学界与水手圈真实流传的三类原型（轻点照片可放大细看）：</p>
+    kicker.textContent = '节点① · 第 2–3 页原著考据';
+    title.textContent = '1866 年海怪传闻：原著猜测与真实海洋原型';
+    body.innerHTML = `<p style="margin:0 0 14px;font-size:0.84rem;line-height:1.68;color:var(--ink-dim);">原著开篇写到 1866 年起多国船只目击到一个“长梭形、会发磷光、游得比鲸还快”的黑影，甚至刺穿了铁壳轮船“斯科舍号”。当时学界与水手圈最常联想到这三类真实海洋原型（轻点照片可放大细看）：</p>
       <div class="myth-grid">
-        <article class="myth-card"><img src="${IMG.real_narwhal}" alt="北极独角鲸群实拍" data-mzoom="北极独角鲸群（真实实拍）"><div class="myth-card-body"><small>原型 01 · 高速与撞角</small><h3>北极独角鲸</h3><p>雄性独角鲸长有长达两三米的螺旋长牙，冲刺时像水下长矛。原著里教授最初就曾猜测：撞伤铁壳轮船的或许是一头体型失常的“巨型独角鲸”。</p><div class="myth-verdict">对应传闻：速度比鲸快、能刺穿船体</div></div></article>
-        <article class="myth-card"><img src="${IMG.real_biolum}" alt="夜海蓝眼泪发光波实拍" data-mzoom="夜海生物发光潮（真实实拍）"><div class="myth-card-body"><small>原型 02 · 夜海发光体</small><h3>夜海发光潮与灯笼鱼</h3><p>内德脱口而出的“磷光”并非空穴来风：夜光藻受海浪搅动会成片泛起蓝光，暮光带成群的发光灯笼鱼夜间上浮，也常让海面出现移动光带。</p><div class="myth-verdict">对应传闻：黑暗海面上贴水滑行的巨大光团</div></div></article>
-        <article class="myth-card"><img src="${IMG.real_squid_full}" alt="水下活体鱿鱼实拍" data-mzoom="水下头足类鱿鱼（真实实拍）"><div class="myth-card-body"><small>原型 03 · 庞大黑影</small><h3>深海大王乌贼与头足类</h3><p>1861 年法国军舰曾在加那利群岛海域打捞到巨型乌贼残肢，轰动巴黎科学界——这也直接激发了凡尔纳把深海头足巨兽写进《海底两万里》。</p><div class="myth-verdict">对应传闻：水下庞大柔软、难以名状的巨影</div></div></article>
+        <article class="myth-card"><img src="${IMG.real_narwhal}" alt="北极独角鲸群实拍" data-mzoom="北极独角鲸群（真实实拍）"><div class="myth-card-body"><small>原型 01 · 原著教授的著名推论</small><h3>北极独角鲸</h3><p>雄性独角鲸长有长达两三米的螺旋象牙长角。原著中，正是阿龙纳斯教授率先发文推测：能把轮船钢板整齐刺穿的，或许是一头体型惊人的“巨型独角鲸”。</p><div class="myth-verdict">对应原著描写：高速冲刺、能刺穿铁壳船体</div></div></article>
+        <article class="myth-card"><img src="${IMG.real_biolum}" alt="夜海蓝眼泪发光波实拍" data-mzoom="夜海生物发光潮（真实实拍）"><div class="myth-card-body"><small>原型 02 · 夜海发光之谜</small><h3>夜海发光潮与灯笼鱼</h3><p>目击报告屡屡提到黑影会发出“磷光”，内德也说海里本就有会发光的东西：受海浪搅动泛蓝的夜光藻，以及夜间集体上浮的发光灯笼鱼群，常在海面形成移动光带。</p><div class="myth-verdict">对应原著描写：黑夜海面上泛起磷光的游动巨影</div></div></article>
+        <article class="myth-card"><img src="${IMG.real_squid_full}" alt="水下活体鱿鱼实拍" data-mzoom="水下头足类鱿鱼（真实实拍）"><div class="myth-card-body"><small>原型 03 · 1861 年真实遭遇</small><h3>深海大王乌贼与头足类</h3><p>1861 年法国军舰“阿莱克顿号”在加那利群岛海域真实遭遇大王乌贼并轰动欧洲科学界——凡尔纳在原著中专门引用过此事，也让巨型头足类成了大众对“海怪”的经典想象。</p><div class="myth-verdict">对应原著描写：深海庞大柔软、难以名状的巨兽传说</div></div></article>
       </div>
       <div style="margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-        <span style="font-size:0.8rem;color:var(--ink-dim);">而这一次，林肯号在漆黑夜海里追上的，却是一艘装满铆钉与电力的钢铁潜艇。</span>
+        <span style="font-size:0.8rem;color:var(--ink-dim);">而这一次，林肯号在漆黑夜海里追上的既不是独角鲸也不是海怪——而是尼摩船长用钢铁与铆钉打造的“鹦鹉螺号”潜艇。</span>
         <button type="button" class="btn-solid-brass" id="mythOpenBio" style="font-size:0.78rem;">查看发光灯笼鱼标本</button>
       </div>`;
     body.querySelectorAll('[data-mzoom]').forEach(img => img.onclick = () => openLightbox(img.src, img.dataset.mzoom, 'Wikimedia Commons 公开海洋实拍摄影'));
