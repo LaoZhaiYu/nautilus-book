@@ -304,25 +304,79 @@ button svg { width: 17px; height: 17px; flex-shrink: 0; stroke: currentColor; fi
 
 /* Contextual Node Expansion Card inside Story Sheet */
 .node-expand-block {
-  padding-top: 12px; border-top: 1px solid var(--paper-line);
-  display: flex; flex-direction: column; gap: 9px;
+  padding-top: 14px; border-top: 1px solid var(--paper-line);
+  display: flex; flex-direction: column; gap: 10px;
 }
 .node-expand-block[hidden] { display: none; }
 .node-expand-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.node-expand-head span { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; color: #8c5f20; }
-.node-expand-head small { font-size: 0.72rem; color: var(--paper-muted); }
-.expand-card-btn {
-  width: 100%; text-align: left; justify-content: space-between; gap: 12px;
-  padding: 11px 14px; border-radius: 14px;
-  background: linear-gradient(135deg, rgba(22, 41, 58, 0.94), rgba(14, 30, 44, 0.96));
-  border: 1px solid rgba(213, 157, 69, 0.42); color: #f6efe0;
-  box-shadow: 0 10px 24px rgba(14, 28, 42, 0.18);
+.node-expand-head span {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; color: #7d4e12;
 }
-.expand-card-btn:hover { background: linear-gradient(135deg, rgba(29, 53, 75, 0.96), rgba(18, 38, 56, 0.98)); border-color: rgba(239, 201, 120, 0.72); transform: translateY(-1px); }
-.expand-card-meta { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
-.expand-card-meta small { font-size: 0.68rem; letter-spacing: 0.08em; color: var(--brass-bright); font-weight: 700; }
-.expand-card-meta strong { font-family: "Source Han Serif SC", serif; font-size: 0.94rem; color: #fbf6eb; }
-.expand-card-meta span { font-size: 0.74rem; color: rgba(230, 240, 246, 0.76); font-weight: 400; line-height: 1.45; }
+.node-expand-pulse {
+  width: 8px; height: 8px; border-radius: 50%; background: #d5912a; flex-shrink: 0;
+  box-shadow: 0 0 0 0 rgba(213, 145, 42, 0.55);
+  animation: expandPulse 2.2s ease-out infinite;
+}
+@keyframes expandPulse {
+  0% { box-shadow: 0 0 0 0 rgba(213, 145, 42, 0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(213, 145, 42, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(213, 145, 42, 0); }
+}
+.node-expand-head small { font-size: 0.72rem; color: var(--paper-muted); font-weight: 600; }
+.expand-card-btn {
+  position: relative; overflow: hidden;
+  width: 100%; text-align: left; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 11px 12px; border-radius: 16px; cursor: pointer;
+  background: linear-gradient(135deg, rgba(20, 42, 62, 0.96), rgba(12, 27, 42, 0.98));
+  border: 1.5px solid rgba(235, 186, 94, 0.62); color: #f6efe0;
+  box-shadow: 0 10px 24px rgba(14, 28, 42, 0.22), inset 0 1px 0 rgba(255, 232, 178, 0.22);
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.expand-card-btn::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(108deg, transparent 32%, rgba(255, 224, 150, 0.14) 50%, transparent 68%);
+  transform: translateX(-110%);
+  animation: expandSheen 4.8s ease-in-out infinite;
+}
+@keyframes expandSheen {
+  0%, 62% { transform: translateX(-110%); }
+  100% { transform: translateX(115%); }
+}
+.expand-card-btn:hover {
+  background: linear-gradient(135deg, rgba(28, 56, 80, 0.98), rgba(16, 36, 54, 0.99));
+  border-color: rgba(246, 209, 126, 0.92);
+  box-shadow: 0 12px 28px rgba(14, 28, 42, 0.3), 0 0 0 2px rgba(235, 186, 94, 0.18);
+  transform: translateY(-1.5px);
+}
+.expand-card-btn:active { transform: scale(0.985); }
+.expand-card-thumb {
+  width: 62px; height: 62px; border-radius: 11px; object-fit: cover; flex-shrink: 0;
+  border: 1px solid rgba(244, 206, 124, 0.45); background: #0a1b2b;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+}
+.expand-card-meta { display: flex; flex-direction: column; gap: 3px; min-inline-size: 0; flex: 1; }
+.expand-card-meta small { font-size: 0.67rem; letter-spacing: 0.06em; color: var(--brass-bright); font-weight: 700; }
+.expand-card-meta strong { font-family: "Source Han Serif SC", serif; font-size: 0.94rem; color: #fbf6eb; line-height: 1.3; }
+.expand-card-meta span { font-size: 0.73rem; color: rgba(230, 240, 246, 0.78); font-weight: 400; line-height: 1.4; }
+.expand-card-cta {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 3px;
+  padding: 6px 10px; border-radius: 999px;
+  background: linear-gradient(135deg, #f0c975, #d59d45);
+  color: #132334; font-size: 0.72rem; font-weight: 800; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(213, 157, 69, 0.34);
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+.expand-card-btn:hover .expand-card-cta { filter: brightness(1.06); transform: translateX(2px); }
+.expand-card-cta svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.5; }
+@media (max-width: 520px) {
+  .expand-card-btn { flex-wrap: wrap; align-items: flex-start; }
+  .expand-card-thumb { width: 54px; height: 54px; }
+  .expand-card-cta { margin-left: auto; margin-top: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .node-expand-pulse, .expand-card-btn::before { animation: none; }
+}
 
 .sightings-block { padding-top: 12px; border-top: 1px solid var(--paper-line); display: flex; flex-direction: column; gap: 9px; }
 .sightings-block[hidden] { display: none; }
@@ -700,10 +754,10 @@ dialog[open]:where(:not([data-closing]))::backdrop { background-color: rgba(2, 8
 
         <div class="node-expand-block sans" id="nodeExpandBlock" hidden>
           <div class="node-expand-head">
-            <span>剧情节点扩展</span>
-            <small>贴合本幕剧情 · 随时返回</small>
+            <span><i class="node-expand-pulse" aria-hidden="true"></i>本幕彩蛋 · 点开看科普</span>
+            <small>含实拍图集 / 互动实验</small>
           </div>
-          <div id="nodeExpandList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div id="nodeExpandList" style="display:flex;flex-direction:column;gap:9px;"></div>
         </div>
 
         <div class="sightings-block sans" id="sightingsBlock" hidden>
@@ -1924,18 +1978,33 @@ function goToScene(idx, fromHash = false) {
   setPaperTab('story');
 
   /* Contextual Node Expansions (only on key story nodes) */
+  const EXPAND_PREVIEW = {
+    myth: { img: 'real_narwhal_body', cta: '看实拍图集' },
+    real_shark: { img: 'real_shark', cta: '看实拍真身' },
+    real_ice: { img: 'env_real_ice', cta: '看南极实景' },
+    real_lofoten: { img: 'env_real_lofoten', cta: '看挪威实景' },
+    spectrum: { img: 'env_01', cta: '做光谱实验' },
+    kelp: { img: 'env_02', cta: '看生态图解' },
+    depth: { img: 'cut_01', cta: '测深海压强' },
+    buoy: { img: 'k07_sub', cta: '调潜艇浮力' }
+  };
   const exBlock = $('nodeExpandBlock'), exList = $('nodeExpandList');
   if (sc.expands && sc.expands.length) {
     exBlock.hidden = false;
-    exList.innerHTML = sc.expands.map(ex => `
+    exList.innerHTML = sc.expands.map(ex => {
+      const pv = EXPAND_PREVIEW[ex.type] || { img: 'cover_front', cta: '点击展开' };
+      const thumbSrc = IMG[pv.img] || IMG.cover_front;
+      return `
       <button type="button" class="expand-card-btn" data-expand="${ex.type}">
+        <img class="expand-card-thumb" src="${thumbSrc}" decoding="async" alt="">
         <div class="expand-card-meta">
           <small>${ex.kicker}</small>
           <strong>${ex.title}</strong>
           <span>${ex.desc}</span>
         </div>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-      </button>`).join('');
+        <span class="expand-card-cta">${pv.cta}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span>
+      </button>`;
+    }).join('');
     exList.querySelectorAll('[data-expand]').forEach(btn => { btn.onclick = () => openNodeExpand(btn.dataset.expand); });
   } else {
     exBlock.hidden = true;
